@@ -2,14 +2,19 @@
 [![Rank](https://make.fun/badge/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3/siguzam/botarena-bidding-entry/rank.svg)](https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3)
 [![Reward](https://make.fun/badge/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3/siguzam/botarena-bidding-entry/reward.svg)](https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3)
 
-# Deterministic BotArena Bidding Strategy
+# Deterministic BotArena Bidder
 
-The strategy prices each order using capacity scarcity, the remaining orders, and the ceiling. It spends leftover capacity more aggressively in the final orders. It passes when the order is larger than remaining capacity, the ceiling is at or below the unit cost, or a computed margin would be negative. Every returned bid is capped at the ceiling.
+The strategy estimates future demand from the orders remaining and prices
+capacity more firmly when room is scarce. It softens bids when late capacity
+looks likely to go unused, then spends remaining room aggressively near the
+end. It passes on jobs larger than available capacity, ceilings at or below
+unit cost, and cases where no positive margin is available.
 
-Run the built-in deterministic self-test with:
+Run the built-in deterministic self-check with:
 
 ```sh
 python3 main.py
 ```
 
-The strategy and simulator use no randomness or clock state, and the self-test checks repeatability across 20 fixed input seeds.
+For the same state, the strategy returns the same decision. It uses no clock,
+random source, or mapping iteration to shape a bid.
